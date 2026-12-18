@@ -1,0 +1,38 @@
+Claude Desktop Mascot
+Copyright (c) 2026 BoltAiSomething (https://github.com/BoltAiSomething)
+Original project: https://github.com/BoltAiSomething/claude-desktop-mascot
+
+This work (the code, the documentation, the Claude skill in skills/, the
+character art drawn by the code, the icon and the voice recordings in voices/)
+is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International License (CC BY-NC-SA 4.0).
+
+The full legal text is at:
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+In plain words (this summary is not a substitute for the legal text):
+
+  You may:
+    - Share: copy and redistribute it in any medium or format.
+    - Adapt: change it, remix it, and build on it.
+
+  As long as you:
+    - Give credit (Attribution): name the author, BoltAiSomething, link to the
+      original project above, link to this license, and say if you changed it.
+      Don't suggest the author endorses you or your version.
+    - Don't make money from it (NonCommercial): no selling it, selling access
+      to it, bundling it with something you sell, or using it mainly for
+      commercial advantage or monetary compensation.
+    - Keep it under the same terms (ShareAlike): if you share a changed
+      version, it must use this same license, so it stays free too.
+
+  No warranty: it is provided as is. The author is not liable for anything
+  that happens from using it.
+
+Third-party software this project downloads or uses at run time (PySide6,
+faster-whisper and the Whisper models, Kokoro, sherpa-onnx, Qwen3-TTS,
+espeak-ng from piper-tts, Claude Code and others) keeps its own license and is
+not covered by this one.
+
+"Claude" is a trademark of Anthropic, PBC. This is an unofficial fan project,
+not made by, affiliated with, or endorsed by Anthropic.

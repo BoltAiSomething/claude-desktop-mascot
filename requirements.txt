@@ -1,0 +1,14 @@
+PySide6>=6.8
+numpy
+sounddevice
+# What faster-whisper needs. faster-whisper itself goes in with --no-deps (see INSTALL.md).
+ctranslate2
+tokenizers
+huggingface_hub
+av
+tqdm
+# His voice (Kokoro). The voices themselves: python -m mascot.get_voices
+sherpa-onnx>=2.0
+# piper-tts (only its espeak-ng part) goes in with --no-deps (see INSTALL.md).
+# Sets up the studio voices in their own Python: python -m mascot.get_studio
+uv

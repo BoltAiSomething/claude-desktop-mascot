@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+mascot.log
+*/shots/
+models/
+voice.json
+auditions/
+.voice-env/
+studio.log
+character.json
+life.json
+sheets/
+shots/
+.claude/
