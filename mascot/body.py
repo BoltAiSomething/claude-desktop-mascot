@@ -6,7 +6,6 @@ squash, stretch, blink and talk smoothly.
 draw_mascot() paints him from a Pose. Before calling it, move the painter's
 origin to the spot on the floor between his feet. Negative y is up.
 """
-# bite-size: 700 lines ok, because it's one drawing
 from __future__ import annotations
 
 import math
