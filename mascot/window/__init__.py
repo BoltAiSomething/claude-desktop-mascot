@@ -29,25 +29,24 @@ import random
 import re
 import subprocess
 import sys
-import time
 from datetime import datetime
 from pathlib import Path
 
 from PySide6.QtCore import QElapsedTimer, QObject, QPoint, QPointF, QRect, QRectF, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QCursor, QFont, QFontMetrics, QGuiApplication, QPainter, QPen
+from PySide6.QtGui import QColor, QCursor, QFont, QFontMetrics, QGuiApplication, QPainter
 from PySide6.QtWidgets import QApplication, QMenu, QWidget
 
-from . import brain, characters, config, desk, processes
-from .life import Life
-from .body import Pose
-from .characters import Character
-from .glow import Glow
-from .hearing import Ears
-from .hotkey import Hotkey
-from .motion import Particle, Spring
-from .sounds import mixer
-from .voice import Voice
-from .voices import PITCHES, choice, groups, label
+from .. import brain, characters, config, desk, processes
+from ..life import Life
+from ..body import Pose
+from ..characters import Character
+from ..glow import Glow
+from ..hearing import Ears
+from ..hotkey import Hotkey
+from ..motion import Particle, Spring
+from ..sounds import mixer
+from ..voice import Voice
+from ..voices import PITCHES, choice, groups, label
 
 WIN_W, WIN_H = 280, 460   # window size: room to jump and talk
 GROUND = WIN_H - 90       # height of the floor inside the window. The 90 px below it hang off the
