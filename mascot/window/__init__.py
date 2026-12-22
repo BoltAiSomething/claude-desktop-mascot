@@ -21,13 +21,31 @@ talking. Stay quiet and the conversation ends and opens in the Claude app.
 
 self.who is the character he is right now (characters.py). His skin draws everything,
 and self.rig is the skin's puppet, which can have tricks of its own.
+
+He is one class, MascotWindow, made of parts that each do one job. All of them share the values set
+up in __init__ below, so `self` means the same window everywhere:
+
+    sharing.py      Sharing the PC
+    alone.py        What he does when nobody asks him anything
+    feelings.py     Showing how he feels
+    speaking.py     Saying something
+    talking.py      A conversation, step by step
+    live.py         Live conversation
+    walking.py      Where he can stand on the screen, and getting around by himself
+    perching.py     Standing on other windows, and staying in front of them
+    carrying.py     Carried, thrown, falling and landing
+    mouse.py        What your mouse does to him
+    menu.py         His right-click menu, with the characters and voices to pick from
+    drawing.py      What you see
+    selftest.py     The scripted demo of `python -m mascot --selftest FOLDER`, with pretend ears and a pretend brain
+    sizes.py        Sizes and speeds that more than one part uses
+
+A new job gets a part of its own: a new file here, added to the list of MascotWindow's parts.
 """
 from __future__ import annotations
 
 import math
 import random
-import subprocess
-import sys
 
 from PySide6.QtCore import QElapsedTimer, QPointF, Qt, QTimer
 from PySide6.QtGui import QCursor, QFont, QGuiApplication
@@ -53,17 +71,17 @@ from .menu import RightClickMenu
 from .mouse import Mouse
 from .perching import Perching
 from .selftest import _ScriptedBrain, _ScriptedEars, SelfTest
+from .sharing import Sharing
 from .sizes import GROUND, JUMP_SPEED, MID_X, TYPE_SPEED, WALK_SPEED, WIN_H, WIN_W
 from .speaking import Speaking
 from .talking import Talking
 from .walking import Walking
 
-REST_AFTER = 60.0            # seconds in a game before his voice gives the graphics memory back
 CLICK_WAIT_MS = 260       # a click only counts once no second click follows (double-click = jump)
 
 
 class MascotWindow(SelfTest, Drawing, RightClickMenu, Mouse, Carrying, Perching, Walking, LiveMode, Talking, Speaking,
-                   Feelings, OnHisOwn, QWidget):
+                   Feelings, OnHisOwn, Sharing, QWidget):
     def __init__(self, who: Character, test_mode: bool = False, real_brain: bool = False,
                  place: processes.Place | None = None) -> None:
         super().__init__(
@@ -274,60 +292,6 @@ class MascotWindow(SelfTest, Drawing, RightClickMenu, Mouse, Carrying, Perching,
         font = QFont(*self.skin.FONT)
         font.setWeight(QFont.Weight.DemiBold)
         return font
-
-    # ---------- together with the others ----------
-
-    def _start_hotkeys(self) -> None:
-        if config.HOTKEY:
-            self.hotkey.start(config.HOTKEY)
-        if config.LIVE_HOTKEY:
-            self.live_hotkey.start(config.LIVE_HOTKEY)
-
-    def _together(self, dt: float) -> None:
-        """Lets the others know when he's talking, and takes over the keyboard shortcuts when the one
-        who had them leaves."""
-        if self.place is None:
-            return
-        self.place.talk(bool(self.text or self.chat or self.live or self.aside))
-        self.seat_t -= dt
-        if self.seat_t <= 0:
-            self.seat_t = 2.0
-            if self.place.move_up():
-                print(f"{self.who.name} has the keyboard shortcuts now", flush=True)
-                self._start_hotkeys()
-
-    def _others_talk(self) -> bool:
-        return self.place is not None and self.place.others_talk()
-
-    def _bring(self, who: Character) -> None:
-        """Another one, next to him: a program of its own, so either can quit without the other."""
-        subprocess.Popen([sys.executable, "-m", "mascot", "--character", who.id], cwd=config.REPO,
-                         creationflags=subprocess.CREATE_NO_WINDOW)
-
-    def _rest_voice(self, dt: float) -> None:
-        """A studio voice holds 5 GB of graphics memory. While you're in a game, or away, he gives
-        it back, and loads it again after. Start talking to him in between and it comes back too."""
-        self.rest_t -= dt
-        if self.rest_t > 0 or self.test_mode or not config.VOICE_RESTS:
-            return
-        self.rest_t = 5.0
-        away = desk.idle_seconds() > config.VOICE_RESTS_AFTER * 60
-        free = not self.chat and not self.live and not self.text and self.aside is None
-        self.busy_for = self.busy_for + 5 if (away or self.life.game or self.life.full) and free else 0.0
-        if self.busy_for >= REST_AFTER and not self.resting:
-            self.resting = True
-            print("his voice rests, so a game can have the graphics memory", flush=True)
-            self.voice.rest()
-        elif self.resting and not (away or self.life.game or self.life.full):
-            self._voice_back()
-
-    def _voice_back(self) -> None:
-        if self.resting:
-            self._load_voice()
-
-    def _load_voice(self) -> None:
-        self.resting, self.busy_for = False, 0.0
-        self.voice.warm_up()
 
     # ---------- who he is ----------
 
