@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+Nothing changes in what he does.
+
+- The window's code was one file of 2,200 lines. It is now a folder, `mascot/window/`, with one file per job, and `mascot/CLAUDE.md` is a map of it.
+- New tests: `tests/behaviour.py` (does he still do everything?) and `tests/parts.py` (do the parts fit together?).
+
 ## 1.0.0 (2026-12-17)
 
 First public release, free and never for sale under CC BY-NC-SA 4.0.

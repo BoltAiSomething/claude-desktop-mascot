@@ -1,6 +1,6 @@
 # How a skin plugs into the program
 
-`tests\skin_check.py <id>` reads `mascot/window.py` and lists anything missing, so trust it over this page if they disagree.
+`tests\skin_check.py <id>` reads the window (`mascot/window/`) and lists anything missing, so trust it over this page if they disagree.
 
 ## Two ways to build one
 - **Simple** (like `body.py`): `Rig.draw(p, pose)` paints straight from the `Pose` the window fills in (squash, blink, eyes, arms, mouth...). Quick, and right for a blob.

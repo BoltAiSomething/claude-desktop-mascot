@@ -6,7 +6,7 @@
  microphone ──> hearing.py (Whisper, local) ──> text
                                                   │
                                                   v
- window.py <── brain.py <── claude -p (Claude Code, streaming JSON) <── text + one line of context
+ window/   <── brain.py <── claude -p (Claude Code, streaming JSON) <── text + one line of context
     │              │
     │              └──> sentences + mood tags
     v                         │
@@ -18,7 +18,7 @@
 2. **Thinking.** `brain.py` runs Claude Code headless: `claude -p --output-format stream-json`, in the character's folder, whose `CLAUDE.md` is his personality. A system prompt asks for short spoken replies that start with a mood tag like `[happy]`. The answer streams back and is cut into sentences as it arrives, so he starts talking before it's finished.
 3. **Follow-ups** use `--resume <chat id>`, so a conversation is one normal Claude Code chat. When it ends, a `claude://resume?session=...` link opens it in the Claude app.
 4. **Speaking.** `voice.py` turns each sentence into sound on your PC and plays it. The loudness of the sound drives his mouth. Studio voices run in a separate process on the graphics card (`studio.py`), shared by every mascot over a named pipe.
-5. **Drawing.** `window.py` is a see-through, always-on-top Qt window. It runs his physics and states and asks the character's skin to paint him: at the screen's full rate while he's carried, 60 frames a second while he's busy, and 20 to 30 when nothing is happening, to save processor time.
+5. **Drawing.** `window/` is a see-through, always-on-top Qt window. It runs his physics and states and asks the character's skin to paint him: at the screen's full rate while he's carried, 60 frames a second while he's busy, and 20 to 30 when nothing is happening, to save processor time.
 
 ## What Claude is allowed to do
 
@@ -46,7 +46,13 @@ The shared studio voice server is placed in a Windows **job object** set to clos
 | File | Job |
 |---|---|
 | `mascot/__main__.py` | Command line: start, `--sheet`, `--selftest`, `--ask`, `--audition`, `--character` |
-| `mascot/window.py` | The window: movement, carry and throw physics, standing on windows, lip sync, the conversation steps, moods, sleep, mouse, menu, self-test |
+| `mascot/window/` | The window: one class, `MascotWindow`, made of parts that each do one job |
+| &nbsp;&nbsp;`__init__.py` | His values, the frame loop, turning into another character |
+| &nbsp;&nbsp;`walking.py`, `carrying.py`, `perching.py` | Movement: on his own feet; carried, thrown and falling; standing on windows |
+| &nbsp;&nbsp;`talking.py`, `live.py`, `speaking.py` | The conversation steps; hands-free mode; bubble, voice and lip sync |
+| &nbsp;&nbsp;`feelings.py`, `alone.py` | Moods, hearts and dust; what he does by himself, and sleep |
+| &nbsp;&nbsp;`mouse.py`, `menu.py`, `drawing.py` | Clicks and drags; the right-click menu; the pose and everything painted around him |
+| &nbsp;&nbsp;`sharing.py`, `selftest.py`, `sizes.py` | Several mascots and graphics memory; the `--selftest` demo; sizes used by several parts |
 | `mascot/characters.py` | Who he can be: skin, lines, moods, voice and chat folder of each character |
 | `mascot/body.py` | Chibi Claude's skin, plus the shared `Pose`, speech bubbles, thought cloud and particles |
 | `mascot/banter.py` | Everything he says by himself, for each kind of moment |
@@ -68,6 +74,7 @@ The shared studio voice server is placed in a Windows **job object** set to clos
 | `mascot/hotkey.py` | The global keyboard shortcuts |
 | `mascot/sheet.py` | Draws every pose into one picture (`--sheet`) |
 | `mascot/config.py` | Settings |
+| `mascot/CLAUDE.md` | A short map of the code, for a Claude that works on it |
 | `Chibi Claude/CLAUDE.md` | Chibi Claude's personality |
 | `skills/desktop-mascot-skins/` | The Claude skill for making characters |
 | `tests/` | Test and preview tools, see [testing.md](testing.md) |
