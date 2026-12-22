@@ -7,6 +7,7 @@ Run them from the project folder with the project's Python (`.venv\Scripts\pytho
 | Command | Time | What it checks |
 |---|---|---|
 | `tests\checks.py` | 45 s, silent | His mouth against a pretend sentence (opens on every syllable, shuts in the pause, never jumps), a pet not holding up a frame, and processor use standing still and while carried |
+| `tests\behaviour.py` | 15 s, off screen | Clicks, drags, the whole menu, a conversation, live mode, windows, sleep and time on his own, on a pretend clock. Add `--against main` when you only moved code around: he must be exactly as he is on `main`, in every number and picture |
 | `tests\skin_check.py claude` | 1-2 min, off screen | A character has every part the program asks for, fits in his window in every frame, doesn't come apart, and isn't too slow to draw |
 | `tests\noticing.py` | seconds, no window | When he decides to remark (with a pretend clock and pretend apps), his diary, and that nothing off the app list reaches Claude |
 | `tests\remarks.py claude FOLDER` | 55 s, on screen | He notices a pretend app, says a remark with voice and mouth, acts a mood, and counts throws |

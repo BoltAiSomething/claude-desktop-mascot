@@ -35,12 +35,13 @@ def child(folder: Path, who: str) -> None:
     hotkey.Hotkey.start = lambda self, combo: print("shortcut", combo)
     from PySide6.QtCore import QTimer
     from PySide6.QtWidgets import QApplication
-    from mascot import window
+    from mascot import hearing, window
+    from pretend import everywhere
     from mascot.sounds import mixer
     from mascot.voices import choice
     mixer.volume = 0.0
-    window.REST_AFTER = 10.0
-    window.Ears.warm_up = lambda self: None
+    everywhere("REST_AFTER", 10.0)
+    hearing.Ears.warm_up = lambda self: None
     use = choice.use
     choice.use = lambda who, voice, pitch: (use(who, voice, pitch), setattr(choice, "voice", "june"))
     app = QApplication(sys.argv)

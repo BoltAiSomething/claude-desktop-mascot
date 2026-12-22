@@ -37,6 +37,7 @@ from PySide6.QtWidgets import QApplication, QWidget
 app = QApplication(sys.argv[:1])
 from mascot import characters, desk, sounds, voice
 import mascot.window as W
+from pretend import everywhere
 
 FPS, STEP = 20, 10                  # frames kept a second; pretend milliseconds between his own ticks
 TILE_W, TILE_H, ZOOM, COLS = 280, 340, 1.25, 10
@@ -67,8 +68,8 @@ class Clock:
         return self.now
 
 
-W.QCursor = FakeCursor
-W.Voice = NoVoice
+everywhere("QCursor", FakeCursor)
+everywhere("Voice", NoVoice)
 desk.keep_on_top = lambda *a, **k: ""
 desk.ledges = lambda *a, **k: []
 

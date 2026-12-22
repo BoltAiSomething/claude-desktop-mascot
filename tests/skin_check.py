@@ -3,7 +3,7 @@ r"""Does a character fit the program? Nothing on screen, no sound. A minute or t
     .venv\Scripts\python.exe tests\skin_check.py claude
     .venv\Scripts\python.exe tests\skin_check.py claude 3 11      (film only those numbers)
 
-1. Parts: reads mascot\window.py to see which names, puppet (Rig) functions, lines and menu words it
+1. Parts: reads the window (mascot\window) to see which names, puppet (Rig) functions, lines and menu words it
    asks for, and checks he has them. Nothing to keep up to date here when the window changes.
 2. Pictures: films every animation and measures his own drawing (no bubbles or particles):
    - CUT OFF: he touches the edge of his window, so the rest of him is missing
@@ -37,7 +37,8 @@ def check(name: str, problem: str) -> None:
 
 
 def parts(who) -> None:
-    code = Path(W.__file__).read_text(encoding="utf-8")
+    home = Path(W.__file__)                          # one file, or a folder of them
+    code = "".join(f.read_text(encoding="utf-8") for f in (sorted(home.parent.glob("*.py")) if home.name == "__init__.py" else [home]))
     ask = lambda pattern: set(re.findall(pattern, code))
     names = ask(r"self\.skin\.([A-Za-z_]+)") | {"Rig", "BODY_H"}
     if getattr(who.skin, "LANDS_ON_FEET", False):
