@@ -31,8 +31,7 @@ Read this before opening files here: it saves reading all of them. (It's in this
 
 - `MascotWindow` is one class made of parts. `self` is the same window in all of them, and its values are set up in `window/__init__.py`. No two parts may have a function with the same name.
 - **Find the function with a search, then read that part.** Don't read whole files to find one thing.
-- **One job per file, under 400 lines.** A new feature that doesn't fit a job above gets its own file: for the window, a new part, added to the list in `class MascotWindow`. Split before a file passes 400 lines, not after.
-- Lists of lines (`banter.py`) and drawing code (`body.py`) may be longer. `voice.py` is over the limit: split it before adding to it.
+- **One job per file.** The table above is the list of jobs. Something new that is part of one of them goes in that file, however long it is. Something else gets a file of its own, named after its job: for the window, a new part, added to the list in `class MascotWindow`. If a file has picked up a second job, say so before adding more.
 
 ## Tests (from the top folder, with `.venv\Scripts\python.exe`)
 
